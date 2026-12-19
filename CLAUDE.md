@@ -30,10 +30,11 @@ The goals and decisions behind the project live in [specs/](specs/README.md):
 ## Before you do anything
 
 1. Read [work_instructions.md](work_instructions.md). It defines how work flows through GitHub:
-   epics, child issues, branches, PRs, labels, approvals and specs. Following it is mandatory.
+   milestones, epics, child issues, branches, PRs, labels, approvals and specs. Following it is
+   mandatory.
 2. Find the GitHub issue you are working on. **No issue, no work.** If there is none, stop and
    propose one (see "Creating issues" in work_instructions.md).
-3. Read the issue's parent epic so you understand the bigger goal.
+3. Read the issue's parent epic, and its milestone if it has one, so you understand the bigger goal.
 4. Read the specs related to the issue (start from the [specs index](specs/README.md)).
 
 ## Specs

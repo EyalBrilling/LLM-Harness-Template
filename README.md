@@ -6,7 +6,7 @@ It contains the working agreement only, no product code:
 | File | What it is |
 |------|------------|
 | [CLAUDE.md](CLAUDE.md) | Entry point for agents: the project summary and the hard rules |
-| [work_instructions.md](work_instructions.md) | How work flows: epics, child issues, branches, PRs, labels, approvals, specs |
+| [work_instructions.md](work_instructions.md) | How work flows: optional milestones, epics, child issues, branches, PRs, labels, approvals, specs |
 | [specs/](specs/README.md) | Goals and decisions, with an append-only history. Start new specs from [specs/_template.md](specs/_template.md) |
 | [.github/](.github/) | Issue templates (Epic, Child issue; blank issues off) and the PR template |
 | [scripts/](scripts/) | `setup-labels` creates the labels from work_instructions.md, section 5 |
@@ -35,7 +35,10 @@ When a human points you at this repo to start a new project:
 5. **Replace this README** with one about the new project.
 6. Commit this setup as the first commit on `main` (the only direct push to `main`; from then on,
    follow work_instructions.md).
-7. **Open the first epic** with the Epic template, and propose its child issues.
+7. **Propose milestones if they fit** (optional). If the project has huge steps, like "First
+   prototype", suggest them to the human and create the ones they agree to
+   (work_instructions.md, section 1). Skip this if none are obvious.
+8. **Open the first epic** with the Epic template, and propose its child issues.
 
 ## Improving the template
 

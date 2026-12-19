@@ -22,6 +22,44 @@ Work is organized top-down. A goal is almost never the smallest unit of work.
 - If a child turns out to be too big, split it into more children of the same epic.
   Don't nest deeper than epic → child.
 
+### Milestones (optional)
+
+A **milestone** is a huge step for the whole project, something you could show to someone, like
+"First robot prototype". It sits above epics and usually takes several of them.
+
+```
+Milestone: First robot prototype
+ ├── [Epic-4] Arm moves along a fixed path
+ └── [Epic-12] Gripper picks up a wrapper
+
+(no milestone)
+ └── [Epic-20] Clean up the build scripts
+```
+
+- **Not everything needs one.** Set a milestone only when the work is needed to reach it. An epic
+  or child issue without a milestone is normal, not a mistake to fix.
+- Use GitHub's own milestones, not an issue or a label. Milestones have no branch and no PR, and
+  don't appear in issue titles or branch names.
+- Set the milestone on the **epic**; its children belong to it through the epic, so don't set it
+  on them too. Set it on a child directly only when the milestone needs that child but not the
+  rest of its epic.
+- An issue belongs to one milestone at most.
+- The description holds the milestone's goal and its acceptance criteria (see section 2).
+  A due date is optional; don't invent one.
+- **Humans decide milestones.** Agents may propose one, but create, change or close it only after
+  a human agrees. It is reached when its criteria are met, not just when its issues are closed.
+
+```bash
+# Create
+gh api repos/<owner>/<repo>/milestones -f title="First robot prototype" -f description="<goal and criteria>"
+# Add an epic to it
+gh issue edit <epic#> --milestone "First robot prototype"
+# List, with progress
+gh api repos/<owner>/<repo>/milestones
+# Close, once a human agrees it is reached
+gh api -X PATCH repos/<owner>/<repo>/milestones/<number> -f state=closed
+```
+
 ## 2. Acceptance criteria (required)
 
 Every epic and every child issue needs clear acceptance criteria before work starts.
@@ -42,6 +80,8 @@ Example:
 
 An epic's criteria describe the goal as a whole. An epic is done when all children are merged
 and the epic's own criteria are met.
+
+Milestones need criteria too, written in the milestone's description.
 
 ## 3. Naming: issues and branches
 
@@ -150,6 +190,8 @@ Every issue gets at least one `type:` label and one `status:` label.
    it off in the epic's task list.
 10. When all of an epic's children are merged, open the epic → `main` PR, ask a human to
     approve it, and merge it once they do.
+11. If that epic was the last open work in a milestone, check the milestone's criteria, report the
+    result to a human, and close the milestone once they agree it is reached.
 
 ## 7. Creating issues
 

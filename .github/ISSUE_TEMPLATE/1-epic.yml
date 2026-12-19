@@ -8,6 +8,8 @@ body:
       value: |
         After creating the issue, replace `<#>` in the title with this issue's number.
         See work_instructions.md, section 3.
+
+        If this epic is needed to reach a milestone, set it in the sidebar. Many epics have none.
   - type: textarea
     id: goal
     attributes:
